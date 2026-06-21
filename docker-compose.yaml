@@ -1,0 +1,47 @@
+version: '3.8'
+
+services: 
+   flask-app-1:
+      build: .
+      image: flask-app-image
+      container_name: flask-app-1
+      ports: 
+        - "3001:5000"
+      networks:
+        - flask-app-network
+    
+   flask-app-2:
+      image: flask-app-image
+      container_name: flask-app-2
+      ports:
+        - "3002:5000"
+      networks:
+        - flask-app-network
+
+   flask-app-3:
+     image: flask-app-image
+     container_name: flask-app-3
+     ports:
+       - "3003:5000"
+     networks:
+       - flask-app-network
+
+   nginx-image:
+        image: nginx:latest
+        container_name: nginx-container-1
+        ports:
+         - "80:80"
+        volumes:
+          - ./nginx.conf:/etc/nginx/nginx.conf
+        depends_on:
+          - flask-app-1 
+          - flask-app-2
+          - flask-app-3
+        networks:
+          - flask-app-network
+
+networks:
+  flask-app-network:
+        
+       
+       
